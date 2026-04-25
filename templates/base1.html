@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <title>{% block title %}Lip Reader{% endblock %} | Website</title>
+
+  {% block style %}{% endblock %}
+</head>
+
+<body class="min-h-screen bg-slate-950 text-white">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-50 border-b border-white/10 bg-slate-900/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+
+      <!-- Left -->
+      <div class="flex items-center gap-4">
+        <a href="{{ url_for('homepage') }}" class="flex items-center gap-2 font-bold text-lg tracking-wide">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600/20 border border-violet-500/40">
+            👄
+          </span>
+          <span class="text-white">Lip Reader System</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="{{ url_for('homepage') }}"
+             class="px-3 py-2 rounded-xl text-sm text-white/90 hover:text-white hover:bg-white/10">
+            Home
+          </a>
+
+          
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="flex items-center gap-2">
+        <a href="{{ url_for('login') }}"
+           class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600/90 hover:bg-emerald-600">
+          Sign In
+        </a>
+
+        <a href="{{ url_for('register') }}"
+           class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-violet-600/90 hover:bg-violet-600">
+          Sign Up
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Links -->
+    <div class="md:hidden border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex gap-2">
+        <a href="{{ url_for('homepage') }}"
+           class="flex-1 text-center px-3 py-2 rounded-xl text-sm text-white/90 hover:text-white hover:bg-white/10">
+          Home
+        </a>
+
+       
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="min-h-[75vh]">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid md:grid-cols-3 gap-8">
+
+      <div>
+        <h2 class="uppercase text-sm font-bold text-white/90 mb-4">About</h2>
+        <p class="text-white/70 text-sm leading-6">
+          Lip Reader System (Visual Speech Recognition) converts lip movements from video into text
+          using Deep Learning + CTC decoding. Best results with clear front face and good lighting.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="uppercase text-sm font-bold text-white/90 mb-4">Quick Links</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="{{ url_for('homepage') }}" class="text-white/70 hover:text-white">Home</a></li>
+          <li><a href="{{ url_for('login') }}" class="text-white/70 hover:text-white">Sign In</a></li>
+          <li><a href="{{ url_for('register') }}" class="text-white/70 hover:text-white">Sign Up</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="uppercase text-sm font-bold text-white/90 mb-4">Social Links</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="text-white/70 hover:text-emerald-400">Facebook</a></li>
+          <li><a href="#" class="text-white/70 hover:text-emerald-400">Twitter</a></li>
+          <li><a href="#" class="text-white/70 hover:text-emerald-400">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-white/60 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
+        <span>© {{ 2026 }} Lip Reader System. All rights reserved.</span>
+        <span class="text-white/50">Built with Flask • TensorFlow • FFmpeg</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/hyperscript@2.2.0/dist/hyperscript.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

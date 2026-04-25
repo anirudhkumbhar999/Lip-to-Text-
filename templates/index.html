@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lip Reader</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: #fff;
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .col {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 6px;
+    }
+
+    select,
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #0f1a30;
+      color: #fff;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      background: #7c3aed;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      background: #0f1a30;
+    }
+
+    .tab.active {
+      background: #1e2a45;
+      border-color: #7c3aed;
+    }
+
+    .flash {
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .flash.error {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .small {
+      opacity: 0.85;
+      font-size: 13px;
+    }
+
+    video,
+    img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #000;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2 style="margin:0 0 6px;"> 👄 Lip Reader System</h2>
+      <div class="small">Sample select + Upload → Lip reading → Text output</div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, msg in messages %}
+    <div class="flash {{ 'error' if category=='error' else '' }}">{{ msg }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="card">
+      <div class="tabs">
+        <div class="tab active" id="tab-sample" onclick="showMode('sample')">Sample Videos</div>
+        <div class="tab" id="tab-upload" onclick="showMode('upload')">Upload Video</div>
+        <a href="{{ url_for('logout') }}">
+          <div class="tab"> Logout </div>
+        </a>
+
+      </div>
+
+      <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="mode" id="mode" value="sample" />
+
+        <div id="mode-sample">
+          <label>Select a sample video</label>
+          <select name="sample_rel">
+            {% for s in samples %}
+            <option value="{{ s.rel }}">{{ s.name }}</option>
+            {% endfor %}
+          </select>
+          <div class="small" style="margin-top:8px;">
+            Put samples in <b>data/samples/</b> or <b>data/s1/</b>
+          </div>
+        </div>
+
+        <div id="mode-upload" style="display:none;">
+          <label>Upload a video file</label>
+          <input type="file" name="video_file" accept="video/*" />
+          <div class="small" style="margin-top:8px;">
+            Supported formats: <b>.mp4, .mpg, .avi, .mov, .mkv</b>
+          </div>
+        </div>
+
+
+        <button type="submit">✅ Run Lip Reading Prediction</button>
+      </form>
+    </div>
+
+    {% if result %}
+    <div class="card">
+      <h3 style="margin-top:0;">Results</h3>
+      <div class="small">Frames: <b>{{ result.frames_shape }}</b> | dtype: <b>{{ result.frames_dtype }}</b></div>
+
+      <div class="row" style="margin-top:14px;">
+        <div class="col">
+          <h4 style="margin:0 0 8px;">Video Preview</h4>
+          <video controls>
+            <source src="{{ result.preview_url }}" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="col">
+          <h4 style="margin:0 0 8px;">Model Input Preview (GIF)</h4>
+          <img src="{{ result.gif_url }}" />
+        </div>
+      </div>
+
+      <h4 style="margin:18px 0 8px;">Decoded Text</h4>
+      <pre>{{ result.pred_text }}</pre>
+    </div>
+    {% endif %}
+  </div>
+
+  <script>
+    function showMode(m) {
+      document.getElementById("mode").value = m;
+
+      const s = document.getElementById("mode-sample");
+      const u = document.getElementById("mode-upload");
+
+      const ts = document.getElementById("tab-sample");
+      const tu = document.getElementById("tab-upload");
+
+      if (m === "sample") {
+        s.style.display = "block";
+        u.style.display = "none";
+        ts.classList.add("active");
+        tu.classList.remove("active");
+      } else {
+        s.style.display = "none";
+        u.style.display = "block";
+        ts.classList.remove("active");
+        tu.classList.add("active");
+      }
+    }
+  </script>
+</body>
+
+</html>

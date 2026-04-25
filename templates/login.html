@@ -1,0 +1,94 @@
+{% extends 'base1.html' %}
+
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center px-4 py-10 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900">
+
+  <div class="w-full max-w-2xl grid md:grid-cols-2 gap-0 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+
+    <!-- LEFT: INFO PANEL -->
+    <div class="p-8 bg-gradient-to-br from-emerald-600/20 to-violet-700/20 relative">
+      <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.22),transparent_55%)]"></div>
+
+      <div class="relative">
+        <div class="flex items-center gap-3">
+          <div class="h-11 w-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-xl">
+            👄
+          </div>
+          <div>
+            <h2 class="text-white font-extrabold text-xl leading-tight">Lip Reader System</h2>
+            <p class="text-white/70 text-sm">Visual Speech Recognition</p>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <h3 class="text-white font-bold text-lg">Welcome back</h3>
+          <p class="text-white/75 text-sm mt-2 leading-6">
+            Sign in to access prediction features: test sample videos get transcription output instantly.
+          </p>
+
+          <ul class="mt-5 space-y-2 text-sm text-white/80">
+            <li class="flex gap-2"><span>✅</span> Faster access to prediction</li>
+            <li class="flex gap-2"><span>✅</span> Clean UI + video preview</li>
+            <li class="flex gap-2"><span>✅</span> Deep Learning + CTC decoding</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="p-8 bg-slate-900/60 backdrop-blur">
+      <h1 class="text-2xl font-extrabold text-white text-center">Sign In</h1>
+      <p class="text-white/60 text-sm text-center mt-2">
+        Enter your credentials to continue.
+      </p>
+
+      <form action="{{ url_for('login') }}" method="post" class="mt-6 space-y-4">
+
+        <div>
+          <label for="username" class="text-white/80 text-sm font-medium">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            placeholder="Enter your username"
+            class="w-full mt-2 px-4 py-3 rounded-xl bg-slate-950/60 border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-violet-500"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="text-white/80 text-sm font-medium">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            placeholder="Enter your password"
+            class="w-full mt-2 px-4 py-3 rounded-xl bg-slate-950/60 border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-violet-500"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full mt-2 py-3 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-lg shadow-emerald-600/20"
+        >
+          Sign In
+        </button>
+
+        <div class="border-t border-white/10 pt-4 text-center">
+          <p class="text-sm text-white/60">
+            Need an account?
+            <a class="text-violet-400 hover:text-violet-300 font-semibold ml-1" href="{{ url_for('register') }}">
+              Sign Up Now
+            </a>
+          </p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
